@@ -24,7 +24,7 @@ setup(
     install_requires=["aiohttp"],
     long_description=LONG_DESCRIPTION,
     long_description_content_type="text/markdown",
-    packages=find_packages(exclude=["test", "docs"]),
+    packages=find_packages(exclude=["test", "tests", "tests.*", "docs"]),
     version=VERSION,
     license="MIT",
     python_requires=">=3.9",
