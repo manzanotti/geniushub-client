@@ -172,11 +172,12 @@ class GeniusIssueTests(unittest.TestCase):
     def test_when_device_error_without_node_id_then_issue_message_correct(
         self,
     ):  # noqa: E501
-        "Check that device errors without a nodeID are handled"
+        "Check that device and zone/device errors without a nodeID are handled"
 
         device_by_id = {self._device_id: self.zone}
+        errors = {**self._device_errors, **self._zone_and_device_errors}
 
-        for error_id, error_message in self._device_errors.items():
+        for error_id, error_message in errors.items():
             with self.subTest(error_id=error_id, error_message=error_message):
                 raw_json = {
                     "data": {"location": self._zone_name},
@@ -187,7 +188,9 @@ class GeniusIssueTests(unittest.TestCase):
 
                 self.assertEqual(
                     genius_issue.data["description"],
-                    error_message.format(device_type="Unknown device"),
+                    error_message.format(
+                        device_type="Unknown device", zone_name=self._zone_name
+                    ),
                 )
 
     def test_when_zone_and_device_error_for_known_device_then_issue_message_correct(
