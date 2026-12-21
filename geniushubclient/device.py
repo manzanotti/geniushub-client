@@ -200,6 +200,14 @@ class GeniusDevice(GeniusBase):
             return None
 
     @property
+    def water_temperature(self) -> Optional[float]:
+        """Return the water temperature in Celsius, if available."""
+        try:
+            return self.data["state"].get("waterTemperature")
+        except (KeyError, TypeError):
+            return None
+
+    @property
     def setpoint(self) -> Optional[float]:
         """Return the setpoint temperature in Celsius, if available."""
         try:

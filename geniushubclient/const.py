@@ -469,6 +469,12 @@ CHANNELS_MODEL = [
         "type": "Number",
     },
     {
+        "id": "WATER_TEMPERATURE",
+        "description": "Water Temperature",
+        "slug": "waterTemperature",
+        "type": "Number",
+    },
+    {
         "id": "LUMINANCE",
         "description": "Luminance",
         "slug": "luminance",
